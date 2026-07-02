@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "shipstab"
+version = "0.1.0"
+description = "Python Ship Stability Library"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "sonnet 4.6" }
+]
+keywords = [
+    "naval architecture", "ship stability", "hydrostatics",
+    "GZ curve", "IMO", "trim", "marine engineering"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+]
+
+[project.optional-dependencies]
+plot   = ["matplotlib>=3.5"]
+report = ["reportlab>=3.6", "matplotlib>=3.5"]
+dev    = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "ruff",
+    "mypy",
+    "build",
+    "twine",
+]
+
+[project.urls]
+Homepage      = "https://github.com/cetinciv88/shipstab"
+Documentation = "https://shipstab.readthedocs.io"
+"Bug Tracker" = "https://github.com/yourusername/shipstab/issues"
+
+[tool.black]
+line-length = 90
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 90
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths     = ["tests"]
+addopts       = "-v --tb=short"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["shipstab"]
+omit   = ["tests/*", "examples/*", "setup.py"]
